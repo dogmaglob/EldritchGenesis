@@ -5,6 +5,6 @@ struct CatalogUnavailableView: View {
     let error: CatalogError
 
     var body: some View {
-        Text("Catalog unavailable")
+        Text(.catalogUnavailable)
     }
 }
