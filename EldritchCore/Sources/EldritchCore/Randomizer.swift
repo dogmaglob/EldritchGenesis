@@ -24,12 +24,10 @@ public enum Randomizer {
                                         catalog: Catalog,
                                         owned: Set<Expansion.ID>,
                                         using rng: inout some RandomNumberGenerator) throws(SetupError) -> Setup {
-        let ownedAncientOnes = catalog.ancientOnes.filter { owned.contains($0.expansion) }
+        let pool = Pools.ancientOnes(excluding: setup.ancientOneID, catalog: catalog, owned: owned)
+        guard let chosen = pool.randomElement(using: &rng) else { throw .noAlternativeAncientOne }
 
-        let remainingAncientOnes = ownedAncientOnes.filter { $0.id != setup.ancientOneID }
-        guard let chosenAncientOne = remainingAncientOnes.randomElement(using: &rng) else { throw .noAlternativeAncientOne }
-
-        return Setup(ancientOneID: chosenAncientOne.id,
+        return Setup(ancientOneID: chosen.id,
                      investigatorIDs: setup.investigatorIDs)
     }
 
@@ -40,13 +38,11 @@ public enum Randomizer {
                                           using rng: inout some RandomNumberGenerator) throws(SetupError) -> Setup {
         guard setup.investigatorIDs.indices.contains(index) else { throw .invalidIndex(index) }
 
-        let ownedInvestigators = catalog.investigators.filter { owned.contains($0.expansion) }
-
-        let remainingInvestigators = ownedInvestigators.filter { !setup.investigatorIDs.contains($0.id) }
-        guard let chosenInvestigator = remainingInvestigators.randomElement(using: &rng) else { throw .noAlternativeInvestigator }
+        let pool = Pools.investigators(excluding: Set(setup.investigatorIDs), catalog: catalog, owned: owned)
+        guard let chosen = pool.randomElement(using: &rng) else { throw .noAlternativeInvestigator }
 
         var newInvestigators = setup.investigatorIDs
-        newInvestigators[index] = chosenInvestigator.id
+        newInvestigators[index] = chosen.id
 
         return Setup(ancientOneID: setup.ancientOneID,
                      investigatorIDs: newInvestigators)
@@ -56,9 +52,7 @@ public enum Randomizer {
                                    catalog: Catalog,
                                    owned: Set<Expansion.ID>,
                                    using rng: inout some RandomNumberGenerator) -> Investigator.ID? {
-        let ownedInvestigators = catalog.investigators.filter { owned.contains($0.expansion) }
-
-        let remainingInvestigators = ownedInvestigators.filter { !used.contains($0.id) }
-        return remainingInvestigators.randomElement(using: &rng)?.id
+        let pool = Pools.investigators(excluding: used, catalog: catalog, owned: owned)
+        return pool.randomElement(using: &rng)?.id
     }
 }

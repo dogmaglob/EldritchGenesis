@@ -1,3 +1,4 @@
+import EldritchCoreTestSupport
 import Testing
 @testable import EldritchCore
 
@@ -174,55 +175,5 @@ import Testing
                                 catalog: catalog,
                                 owned: catalog.owned(),
                                 using: &rng)
-    }
-}
-
-extension Expansion {
-    static func core() -> Expansion {
-        Expansion(name: "core", id: "core")
-    }
-
-    static func first() -> Expansion {
-        Expansion(name: "first", id: "first")
-    }
-}
-
-extension AncientOne {
-    static func cthulhu() -> AncientOne {
-        AncientOne(name: "Cthulhu", expansion: "core", id: "cthulhu")
-    }
-
-    static func yig() -> AncientOne {
-        AncientOne(name: "Yig", expansion: "core", id: "yig")
-    }
-
-    static func barney() -> AncientOne {
-        AncientOne(name: "Barney", expansion: "first", id: "barney")
-    }
-}
-
-extension Investigator {
-    static func dickTracy() -> Investigator {
-        Investigator(name: "Dick Tracy", expansion: "core", id: "dick-tracy")
-    }
-
-    static func greenHornet() -> Investigator {
-        Investigator(name: "Green Hornet", expansion: "core", id: "green-hornet")
-    }
-
-    static func sherlock() -> Investigator {
-        Investigator(name: "Sherlock", expansion: "first", id: "sherlock")
-    }
-}
-
-extension Catalog {
-    static func test() -> Catalog {
-        Catalog(expansions: [.core(), .first()],
-                ancientOnes: [.cthulhu(), .yig(), .barney()],
-                investigators: [.dickTracy(), .greenHornet(), .sherlock()])
-    }
-
-    func owned() -> Set<Expansion.ID> {
-        ["core"]
     }
 }

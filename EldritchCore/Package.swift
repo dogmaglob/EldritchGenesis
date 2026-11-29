@@ -14,6 +14,10 @@ let package = Package(
             name: "EldritchCore",
             targets: ["EldritchCore"]
         ),
+        .library(
+            name: "EldritchCoreTestSupport",
+            targets: ["EldritchCoreTestSupport"]
+        )
     ],
     dependencies: [
         .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins", from: "0.65.1"),
@@ -32,9 +36,21 @@ let package = Package(
             ],
             plugins: [.plugin(name: "SwiftLintBuildToolPlugin", package: "SwiftLintPlugins")],
         ),
+        .target(
+            name: "EldritchCoreTestSupport",
+            dependencies: ["EldritchCore"],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency"),
+                .treatAllWarnings(as: .error),
+            ],
+            plugins: [.plugin(name: "SwiftLintBuildToolPlugin", package: "SwiftLintPlugins")],
+        ),
         .testTarget(
             name: "EldritchCoreTests",
-            dependencies: ["EldritchCore"],
+            dependencies: [
+                "EldritchCore",
+                "EldritchCoreTestSupport"
+            ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
                 .treatAllWarnings(as: .error),
