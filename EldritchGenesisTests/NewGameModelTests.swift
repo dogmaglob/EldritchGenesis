@@ -23,6 +23,14 @@ struct NewGameModelTests {
                                   rng: rng)
     }
 
+    mutating func setupWithFirstExpansionUsed() {
+        ownedStore = OwnedExpansionsStore(expansionIDs: ["core", "first"], store: keyValueStore)
+        ownedStore.set(owned: true, forExpansionID: "first")
+        model = NewGameModel(catalog: catalog,
+                             ownedStore: ownedStore,
+                             rng: rng)
+    }
+
     @Test func generate() {
         model.investigatorCount = 2
         model.generate()
@@ -31,25 +39,40 @@ struct NewGameModelTests {
         #expect(model.setup?.investigatorIDs.contains("green-hornet") == true)
         #expect(model.setupError == nil)
 
-        model.investigatorCount = 0
-        model.generate()
-        #expect(model.setup == nil)
-        #expect(model.setupError == .invalidInvestigatorCount(0))
-
-        model.investigatorCount = 9
-        model.generate()
-        #expect(model.setup == nil)
-        #expect(model.setupError == .invalidInvestigatorCount(9))
-
-        model.investigatorCount = 3
-        model.generate()
-        #expect(model.setup == nil)
-        #expect(model.setupError == .notEnoughInvestigators(requested: 3, available: 2))
+        // these tests became obselete with clamping....not sure what is the right way?  leaving these here if i change my mind
+//        model.investigatorCount = 0
+//        model.generate()
+//        #expect(model.setup == nil)
+//        #expect(model.setupError == .invalidInvestigatorCount(0))
+//
+//        model.investigatorCount = 9
+//        model.generate()
+//        #expect(model.setup == nil)
+//        #expect(model.setupError == .invalidInvestigatorCount(9))
+//
+//        model.investigatorCount = 3
+//        model.generate()
+//        #expect(model.setup == nil)
+//        #expect(model.setupError == .notEnoughInvestigators(requested: 3, available: 2))
 
         // successful setup clears old error
         model.investigatorCount = 2
         model.generate()
         #expect(model.setupError == nil)
+    }
+
+    @Test func generateClampsInvestigatorCount() {
+        model.investigatorCount = 9
+        model.generate()
+        #expect(model.setup?.investigatorIDs.count == 2)
+        #expect(model.setupError == nil)
+        #expect(model.investigatorCount == 2)
+
+        model.investigatorCount = 0
+        model.generate()
+        #expect(model.setup?.investigatorIDs.count == 1)
+        #expect(model.setupError == nil)
+        #expect(model.investigatorCount == 1)
     }
 
     @Test mutating func generateWithNoAncientOnes() {
@@ -65,6 +88,45 @@ struct NewGameModelTests {
         #expect(model.setupError == .noAncientOnes)
     }
 
+    @Test func reset() {
+        model.investigatorCount = 2
+        model.generate()
+        model.reset()
+        #expect(model.setup == nil)
+
+        model.setupError = .noAncientOnes
+        model.reset()
+        #expect(model.setupError == nil)
+    }
+
+    @Test mutating func resetClampsInvestigatorCount() {
+        setupWithFirstExpansionUsed()
+
+        model.investigatorCount = 3
+        model.generate()
+
+        ownedStore.set(owned: false, forExpansionID: "first")
+        model.reset()
+        #expect(model.investigatorCount == 2)
+    }
+
+    @Test mutating func investigatorRange() {
+        ownedStore = OwnedExpansionsStore(expansionIDs: ["core", "first"], store: keyValueStore)
+        model = NewGameModel(catalog: catalog,
+                             ownedStore: ownedStore,
+                             rng: rng)
+        #expect(model.investigatorRange == (1...2))
+
+        ownedStore.set(owned: true, forExpansionID: "first")
+        #expect(model.investigatorRange == (1...3))
+    }
+
+    @Test func clampInvestigatorCount() {
+        model.investigatorCount = 4
+        model.clampInvestigatorCount()
+        #expect(model.investigatorCount == 2)
+    }
+
     @Test func rerollAncientOne() {
         model.investigatorCount = 2
         model.generate()
@@ -78,11 +140,7 @@ struct NewGameModelTests {
     }
 
     @Test mutating func rerollInvestigators() {
-        ownedStore = OwnedExpansionsStore(expansionIDs: ["core", "first"], store: keyValueStore)
-        ownedStore.set(owned: true, forExpansionID: "first")
-        model = NewGameModel(catalog: catalog,
-                             ownedStore: ownedStore,
-                             rng: rng)
+        setupWithFirstExpansionUsed()
 
         model.investigatorCount = 2
         model.generate()

@@ -1,9 +1,11 @@
 public enum Randomizer {
+    public static let investigatorRange = 1...8
+
     public static func generate(investigatorCount: Int,
                                 catalog: Catalog,
                                 owned: Set<Expansion.ID>,
                                 using rng: inout some RandomNumberGenerator) throws(SetupError) -> Setup {
-        guard (1...8).contains(investigatorCount) else { throw .invalidInvestigatorCount(investigatorCount) }
+        guard investigatorRange.contains(investigatorCount) else { throw .invalidInvestigatorCount(investigatorCount) }
 
         var ownedInvestigators = catalog.investigators.filter { owned.contains($0.expansion) }
         guard investigatorCount <= ownedInvestigators.count else { throw .notEnoughInvestigators(requested: investigatorCount, available: ownedInvestigators.count) }

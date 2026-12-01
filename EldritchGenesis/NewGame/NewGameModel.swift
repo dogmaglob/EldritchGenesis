@@ -17,6 +17,12 @@ final class NewGameModel {
     private let ownedStore: OwnedExpansionsStore
     @ObservationIgnored private var rng: RandomNumberGenerator
 
+    var investigatorRange: ClosedRange<Int> {
+        let available = Pools.investigators(excluding: [], catalog: catalog, owned: ownedStore.ownedIDs).count
+        let upper = min(Randomizer.investigatorRange.upperBound, available)
+        return Randomizer.investigatorRange.lowerBound...max(upper, Randomizer.investigatorRange.lowerBound)
+    }
+
     var investigatorCount: Int = 4
 
     var setup: Setup?
@@ -65,6 +71,7 @@ final class NewGameModel {
     }
 
     func generate() {
+        clampInvestigatorCount() // safety net - stale count never reaches randomizer
         do throws(SetupError) {
             setup = try Randomizer.generate(investigatorCount: investigatorCount,
                                             catalog: catalog,
@@ -75,6 +82,17 @@ final class NewGameModel {
             setup = nil
             setupError = error
         }
+    }
+
+    func reset() {
+        setup = nil
+        setupError = nil
+        clampInvestigatorCount() // expansions owned could have changed
+    }
+
+    func clampInvestigatorCount() {
+        let range = investigatorRange
+        investigatorCount = min(max(investigatorCount, range.lowerBound), range.upperBound)
     }
 
     func rerollAncientOne() {

@@ -1,13 +1,112 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    ".errorNoAncientOnes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Ancient Ones available"
+          }
+        }
+      }
+    },
+    ".errorNotEnoughInvestigators" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only %lld investigators are available, you asked for %lld"
+          }
+        }
+      }
+    },
+    ".errorSetupGeneric" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setup Error"
+          }
+        }
+      }
+    },
+    ".newSetup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Setup"
+          }
+        }
+      }
+    },
     "catalogUnavailable" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Catalog unavailable"
+            "value" : "Catalog Unavailable"
+          }
+        }
+      }
+    },
+    "generate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate"
+          }
+        }
+      }
+    },
+    "investigatorsCount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Investigators: %lld"
+          }
+        }
+      }
+    },
+    "reroll" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reroll"
+          }
+        }
+      }
+    },
+    "rerollWithName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reroll %@"
+          }
+        }
+      }
+    },
+    "setupError" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setup Error"
           }
         }
       }
