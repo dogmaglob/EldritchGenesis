@@ -20,6 +20,8 @@ struct SettingsView: View {
                         }
                     }
                 }
+                Section(header: Text(.version(settingsModel.appVersion.version, settingsModel.appVersion.build))) { }
+                Section(header: Text(.disclaimer)) { }
             }
             .navigationTitle(.tabSettings)
             .navigationBarTitleDisplayMode(.inline)

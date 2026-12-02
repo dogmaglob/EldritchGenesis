@@ -12,6 +12,17 @@
         }
       }
     },
+    "disclaimer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unofficial. Not affiliated with or endorsed by Fantasy Flight Games or Asmodee."
+          }
+        }
+      }
+    },
     "errorNoAncientOnes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -100,6 +111,17 @@
         }
       }
     },
+    "settingsAboutSection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        }
+      }
+    },
     "settingsExpansionsSection" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -162,6 +184,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unknown (%@)"
+          }
+        }
+      }
+    },
+    "version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@ (%@)"
           }
         }
       }

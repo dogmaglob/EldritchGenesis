@@ -24,4 +24,6 @@ final class SettingsModel {
     func set(owned: Bool, forExpansionID expansionID: Expansion.ID) {
         ownedStore.set(owned: owned, forExpansionID: expansionID)
     }
+
+    let appVersion = AppVersion()
 }
