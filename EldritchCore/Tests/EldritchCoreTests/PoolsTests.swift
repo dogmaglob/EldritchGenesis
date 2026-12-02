@@ -2,8 +2,7 @@ import EldritchCoreTestSupport
 import Testing
 @testable import EldritchCore
 
-@Suite("Pools")
-struct PoolsTests {
+@Suite struct PoolsTests {
 
     let catalog = Catalog.test()
 

@@ -3,6 +3,7 @@ only_rules:
    - one_declaration_per_file
    - trailing_closure
    - trailing_whitespace
+   - vertical_whitespace_closing_braces
 
 allow_zero_lintable_files: false
 

@@ -4,8 +4,7 @@ import Testing
 @testable import EldritchGenesis
 
 @MainActor
-@Suite("NewGameModel")
-struct NewGameModelTests {
+@Suite struct NewGameModelTests {
 
     var catalog: Catalog
     var keyValueStore: FakeKeyValueStore

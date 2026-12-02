@@ -1,14 +1,14 @@
 {
   "expansions": [
     { "id": "core", "name": "Core" },
-    { "id": "forsaken", "name": "forsaken" },
-    { "id": "mountains", "name": "mountains" },
-    { "id": "remnants", "name": "remnants" },
-    { "id": "pyramids", "name": "pyramids" },
-    { "id": "carcosa", "name": "carcosa" },
-    { "id": "dreamlands", "name": "dreamlands" },
-    { "id": "cities", "name": "cities" },
-    { "id": "masks", "name": "masks" }
+    { "id": "forsaken", "name": "Forsaken" },
+    { "id": "mountains", "name": "Mountains" },
+    { "id": "remnants", "name": "Remnants" },
+    { "id": "pyramids", "name": "Pyramids" },
+    { "id": "carcosa", "name": "Carcosa" },
+    { "id": "dreamlands", "name": "Dreamlands" },
+    { "id": "cities", "name": "Cities" },
+    { "id": "masks", "name": "Masks" }
   ],
   "ancientOnes": [
     { "id": "azathoth", "name": "Azathoth", "expansion": "core" },

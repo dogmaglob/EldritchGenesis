@@ -3,8 +3,7 @@ import Testing
 @testable import EldritchGenesis
 
 @MainActor
-@Suite("Router")
-struct RouterTests {
+@Suite struct RouterTests {
 
     let setup = Setup(ancientOneID: "cthulhu", investigatorIDs: ["dick-tracy"])
 

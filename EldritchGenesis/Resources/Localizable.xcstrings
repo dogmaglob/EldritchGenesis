@@ -1,7 +1,18 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    ".errorNoAncientOnes" : {
+    "catalogUnavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catalog Unavailable"
+          }
+        }
+      }
+    },
+    "errorNoAncientOnes" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -12,7 +23,7 @@
         }
       }
     },
-    ".errorNotEnoughInvestigators" : {
+    "errorNotEnoughInvestigators" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -23,35 +34,13 @@
         }
       }
     },
-    ".errorSetupGeneric" : {
+    "errorSetupGeneric" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Setup Error"
-          }
-        }
-      }
-    },
-    ".newSetup" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New Setup"
-          }
-        }
-      }
-    },
-    "catalogUnavailable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Catalog Unavailable"
           }
         }
       }
@@ -78,6 +67,17 @@
         }
       }
     },
+    "newSetup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Setup"
+          }
+        }
+      }
+    },
     "reroll" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -96,6 +96,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reroll %@"
+          }
+        }
+      }
+    },
+    "settingsExpansionsSection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expansions"
           }
         }
       }

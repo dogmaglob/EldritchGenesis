@@ -3,8 +3,7 @@ import Testing
 @testable import EldritchGenesis
 
 @MainActor
-@Suite("OwnedExpansionsStore")
-struct OwnedExpansionsStoreTests {
+@Suite struct OwnedExpansionsStoreTests {
 
     @Test func isOwned() {
         let keyValueStore = FakeKeyValueStore()

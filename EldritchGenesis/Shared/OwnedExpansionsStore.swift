@@ -26,6 +26,10 @@ final class OwnedExpansionsStore {
         ownedIDs.contains(expansionID)
     }
 
+    func isLocked(_ expansionID: Expansion.ID) -> Bool {
+        expansionID == Constants.coreID
+    }
+
     func set(owned: Bool, forExpansionID expansionID: Expansion.ID) {
         guard expansionID != Constants.coreID,
               expansionIDs.contains(expansionID) else { return }
