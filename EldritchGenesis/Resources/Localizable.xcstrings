@@ -12,6 +12,17 @@
         }
       }
     },
+    "containerUnavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container Unavailable"
+          }
+        }
+      }
+    },
     "disclaimer" : {
       "extractionState" : "manual",
       "localizations" : {

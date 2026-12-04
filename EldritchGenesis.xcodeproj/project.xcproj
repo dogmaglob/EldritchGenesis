@@ -66,6 +66,9 @@
         {
           "product-name": "EldritchCore",
           "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "EldritchData",
+          "build-phase": { "build-phase": "frameworks" },
         },
       ],
       "build-settings": {

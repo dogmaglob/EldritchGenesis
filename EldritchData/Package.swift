@@ -35,7 +35,12 @@ let package = Package(
         ),
         .testTarget(
             name: "EldritchDataTests",
-            dependencies: ["EldritchData"],
+            dependencies: [
+                "EldritchCore",
+                .product(name: "EldritchCoreTestSupport", package: "EldritchCore"),
+                "EldritchData"
+            ],
+            resources: [.copy("Fixtures")],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
                 .treatAllWarnings(as: .error),

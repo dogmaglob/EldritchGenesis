@@ -1,3 +1,6 @@
+EldritchData/Tests/EldritchDataTests/Fixtures/*.store-shm
+EldritchData/Tests/EldritchDataTests/Fixtures/*.store-wal
+
 .build/
 xcuserdata/
 

@@ -1,5 +1,6 @@
 import EldritchCore
 import Observation
+import SwiftData
 
 @MainActor
 @Observable
@@ -17,5 +18,12 @@ final class Router {
         let value = pendingSetup
         pendingSetup = nil
         return value
+    }
+
+    var gamesSelection: PersistentIdentifier?
+
+    func open(gameID: PersistentIdentifier) {
+        gamesSelection = gameID
+        selectedTab = .games
     }
 }
