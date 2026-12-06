@@ -12,6 +12,7 @@ struct GenerateControlsView: View {
             Stepper(.investigatorsCount(count), value: $count, in: range)
                 .fixedSize()
             Button(.generate, action: generate)
+                .buttonStyle(.borderedProminent)
         }
     }
 }

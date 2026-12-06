@@ -1,5 +1,7 @@
 import EldritchCore
 import EldritchCoreTestSupport
+import EldritchData
+import SwiftData
 import Testing
 @testable import EldritchGenesis
 
@@ -37,22 +39,6 @@ import Testing
         #expect(model.setup?.investigatorIDs.contains("dick-tracy") == true)
         #expect(model.setup?.investigatorIDs.contains("green-hornet") == true)
         #expect(model.setupError == nil)
-
-        // these tests became obselete with clamping....not sure what is the right way?  leaving these here if i change my mind
-//        model.investigatorCount = 0
-//        model.generate()
-//        #expect(model.setup == nil)
-//        #expect(model.setupError == .invalidInvestigatorCount(0))
-//
-//        model.investigatorCount = 9
-//        model.generate()
-//        #expect(model.setup == nil)
-//        #expect(model.setupError == .invalidInvestigatorCount(9))
-//
-//        model.investigatorCount = 3
-//        model.generate()
-//        #expect(model.setup == nil)
-//        #expect(model.setupError == .notEnoughInvestigators(requested: 3, available: 2))
 
         // successful setup clears old error
         model.investigatorCount = 2
@@ -269,5 +255,44 @@ import Testing
         model.setup = nil
         model.launch(restoring: encodedSetup, pending: newSetup)
         #expect(model.setup == newSetup)
+    }
+
+    @Test func startGamePersistsGame() throws {
+        let container = try EldritchDataStore.makeContainer(inMemory: true)
+        model.investigatorCount = 2
+        model.generate()
+
+        let id = try #require(model.startGame(context: container.mainContext))
+
+        let reader = ModelContext(container)
+        let games = try reader.fetch(FetchDescriptor<Game>())
+        let game = try #require(games.first)
+        #expect(games.count == 1)
+        #expect(game.persistentModelID == id)
+        #expect(game.ancientOneID == model.setup?.ancientOneID)
+        #expect(game.lineup.map(\.investigatorID) == model.setup?.investigatorIDs)
+        #expect(model.showStartError == false)
+    }
+
+    @Test func startGameWithoutSetupReturnsNil() throws {
+        let container = try EldritchDataStore.makeContainer(inMemory: true)
+
+        #expect(model.startGame(context: container.mainContext) == nil)
+        #expect(try container.mainContext.fetchCount(FetchDescriptor<Game>()) == 0)
+    }
+
+    @Test func startGameSaveFailureRollsBackAndReturnsNil() throws {
+        struct SaveFailure: Error { }
+
+        let container = try EldritchDataStore.makeContainer(inMemory: true)
+        model.investigatorCount = 2
+        model.generate()
+
+        let id = model.startGame(context: container.mainContext) { _ in throw SaveFailure() }
+
+        #expect(id == nil)
+        #expect(model.showStartError == true)
+        #expect(model.setup != nil)  // the setup is kept for another attempt
+        #expect(try container.mainContext.fetchCount(FetchDescriptor<Game>()) == 0)
     }
 }

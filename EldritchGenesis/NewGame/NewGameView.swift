@@ -1,4 +1,6 @@
 import EldritchCore
+import EldritchData
+import SwiftData
 import SwiftUI
 
 struct NewGameView: View {
@@ -10,6 +12,8 @@ struct NewGameView: View {
     }
 
     @State private var model: NewGameModel
+
+    @Environment(\.modelContext) private var modelContext
 
     @Environment(Router.self) var router
 
@@ -24,6 +28,15 @@ struct NewGameView: View {
                     }
                     .navigationTitle(.tabNewGame)
                     .navigationBarTitleDisplayMode(.inline)
+                    .safeAreaInset(edge: .bottom) {
+                        Button(.startNewGame) {
+                            if let id = model.startGame(context: modelContext) {
+                                model.reset()
+                                router.open(gameID: id)
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
             } else {
                 VStack {
                     if let setupError = model.setupError {
@@ -51,6 +64,8 @@ struct NewGameView: View {
         .onChange(of: model.investigatorRange) {
             model.clampInvestigatorCount()
         }
+        .alert(Text(.couldNotStartGame),
+               isPresented: $model.showStartError) { }
     }
 }
 

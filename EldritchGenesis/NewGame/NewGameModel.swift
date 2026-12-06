@@ -1,6 +1,8 @@
 import EldritchCore
+import EldritchData
 import Foundation
 import Observation
+import SwiftData
 
 @MainActor
 @Observable
@@ -27,6 +29,8 @@ final class NewGameModel {
 
     var setup: Setup?
     var setupError: SetupError?
+
+    var showStartError = false
 
     var ancientOneName: DisplayName? {
         guard let setup else { return nil }
@@ -117,6 +121,21 @@ final class NewGameModel {
                                                       using: &rng)
         } catch {
             assertionFailure("\(error)")
+        }
+    }
+
+    func startGame(context: ModelContext,
+                   save: (ModelContext) throws -> Void = { try $0.save() }) -> PersistentIdentifier? {
+        guard let setup else { return nil }
+        let game = Game(setup: setup)
+        context.insert(game)
+        do {
+            try save(context)
+            return game.persistentModelID
+        } catch {
+            context.rollback()
+            showStartError = true
+            return nil
         }
     }
 }
