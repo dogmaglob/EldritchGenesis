@@ -9,5 +9,6 @@ jobs:
       - run: sudo xcode-select -s /Applications/Xcode_27.0.app
       - run: xcodebuild -version   # log the pinned version
       - run: swift test --package-path EldritchCore
-      - run: swift test --package-path EldritchData
+      - run: xcodebuild test -scheme EldritchData -destination 'platform=iOS Simulator,name=iPhone 17' -skipPackagePluginValidation
+        working-directory: EldritchData
       - run: xcodebuild test -scheme EldritchGenesis -destination 'platform=iOS Simulator,name=iPhone 17' -skipPackagePluginValidation

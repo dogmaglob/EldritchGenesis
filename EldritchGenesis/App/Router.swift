@@ -1,6 +1,7 @@
 import EldritchCore
 import Observation
 import SwiftData
+import SwiftUI
 
 @MainActor
 @Observable
@@ -20,10 +21,10 @@ final class Router {
         return value
     }
 
-    var gamesSelection: PersistentIdentifier?
+    var gamesPath = NavigationPath()
 
     func open(gameID: PersistentIdentifier) {
-        gamesSelection = gameID
         selectedTab = .games
+        gamesPath = NavigationPath([gameID])
     }
 }

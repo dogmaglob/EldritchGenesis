@@ -6,7 +6,7 @@ struct RootTabView: View {
 
     @State private var ownedStore: OwnedExpansionsStore
 
-    @Environment(Router.self) var router
+    @Environment(Router.self) private var router
 
     init(catalog: Catalog) {
         self.catalog = catalog
@@ -21,7 +21,7 @@ struct RootTabView: View {
                 NewGameView(catalog: catalog, ownedStore: ownedStore)
             }
             Tab(.tabGames, systemImage: "dice", value: .games) {
-                Text(.tabGames)
+                GamesView()
             }
             Tab(.tabSettings, systemImage: "gear", value: .settings) {
                 SettingsView(catalog: catalog, ownedStore: ownedStore)
