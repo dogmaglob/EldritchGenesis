@@ -5,6 +5,7 @@ only_rules:
    - trailing_whitespace
    - vertical_whitespace_closing_braces
    - vertical_parameter_alignment_on_call
+   - closure_end_indentation
 
 allow_zero_lintable_files: false
 

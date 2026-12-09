@@ -21,7 +21,7 @@ struct RootTabView: View {
                 NewGameView(catalog: catalog, ownedStore: ownedStore)
             }
             Tab(.tabGames, systemImage: "dice", value: .games) {
-                GamesView()
+                GamesView(catalog: catalog)
             }
             Tab(.tabSettings, systemImage: "gear", value: .settings) {
                 SettingsView(catalog: catalog, ownedStore: ownedStore)

@@ -1,4 +1,4 @@
-public enum LossReason: String {
+public enum LossReason: String, CaseIterable {
     case allInvestigatorsEliminated
     case emptyMythosDeck
     case effectTriggered
