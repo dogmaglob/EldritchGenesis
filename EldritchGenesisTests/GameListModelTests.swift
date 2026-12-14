@@ -1,6 +1,7 @@
 import EldritchCore
 import EldritchCoreTestSupport
 import EldritchData
+import SwiftData
 import Testing
 @testable import EldritchGenesis
 
@@ -85,6 +86,45 @@ import Testing
         #expect(finished.games[1] == lost)
         #expect(finished.games[2] == abandoned)
         #expect(finished.games[3] == unknown)
+    }
+
+    @Test func cancelDelete() throws {
+        let model = GameListModel()
+        let game = makeGame(outcome: .inProgress)
+        let container = try EldritchDataStore.makeContainer(inMemory: true)
+        container.mainContext.insert(game)
+        try container.mainContext.save()
+
+        model.requestDelete(game: game)
+
+        model.cancelDelete()
+        #expect(model.gamePendingDeletion == nil)
+        #expect(!model.isConfirmingDelete)
+
+        try container.mainContext.save()
+        let reader = ModelContext(container)
+        let fetched = try reader.fetch(FetchDescriptor<Game>())
+        #expect(fetched.count == 1)
+    }
+
+    @Test func confirmDelete() throws {
+        let model = GameListModel()
+        let game = makeGame(outcome: .inProgress)
+        let container = try EldritchDataStore.makeContainer(inMemory: true)
+        container.mainContext.insert(game)
+        try container.mainContext.save()
+
+        model.requestDelete(game: game)
+        #expect(model.gamePendingDeletion == game)
+        #expect(model.isConfirmingDelete)
+
+        model.confirmDelete(context: container.mainContext)
+        #expect(model.gamePendingDeletion == nil)
+        #expect(!model.isConfirmingDelete)
+
+        let reader = ModelContext(container)
+        let fetched = try reader.fetch(FetchDescriptor<Game>())
+        #expect(fetched.count == 0)
     }
 }
 

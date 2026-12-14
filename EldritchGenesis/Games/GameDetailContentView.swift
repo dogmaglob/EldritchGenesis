@@ -8,6 +8,10 @@ struct GameDetailContentView: View {
 
     var body: some View {
         let model = GameDetailModel(game: game, catalog: catalog)
+        let outcomeSelection = Binding(
+            get: { game.outcomeRaw },
+            set: { model.setOutcome($0) }
+        )
 
         List {
             Section(.ancientOne) {
@@ -19,16 +23,16 @@ struct GameDetailContentView: View {
                 }
             }
             Section(.outcome) {
-                Picker(.outcome, selection: $game.outcomeRaw) {
-                    ForEach(Outcome.allCases, id: \.rawValue) { outcome in
-                        Text(outcome.label).tag(outcome.rawValue)
+                Picker(.outcome, selection: outcomeSelection) {
+                    ForEach(model.outcomeOptions, id: \.raw) { outcome in
+                        Text(outcome.label).tag(outcome.raw)
                     }
                 }
                 if game.outcome == .lost {
                     Picker(.lossReason, selection: $game.lossReasonRaw) {
                         Text(.none).tag(String?.none)
-                        ForEach(LossReason.allCases, id: \.rawValue) { reason in
-                            Text(reason.label).tag(String?.some(reason.rawValue))
+                        ForEach(model.lossReasonOptions, id: \.raw) { reason in
+                            Text(reason.label).tag(String?.some(reason.raw))
                         }
                     }
                 }
@@ -39,10 +43,5 @@ struct GameDetailContentView: View {
         }
         .navigationTitle(game.startedAt.formatted(date: .abbreviated, time: .omitted))
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: game.outcomeRaw) { _, newValue in
-            if Outcome(rawValue: newValue) != .lost {
-                game.lossReasonRaw = nil
-            }
-        }
     }
 }

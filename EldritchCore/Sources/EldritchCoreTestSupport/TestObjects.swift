@@ -61,4 +61,3 @@ extension Catalog {
         ["core"]
     }
 }
-

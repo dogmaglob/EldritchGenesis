@@ -1,8 +1,34 @@
 import EldritchCore
 import EldritchData
 import Foundation
+import Observation
+import SwiftData
 
-enum GameListModel {
+@MainActor
+@Observable
+final class GameListModel {
+    var gamePendingDeletion: Game?
+
+    var isConfirmingDelete: Bool {
+        get { gamePendingDeletion != nil }
+        set { if !newValue { gamePendingDeletion = nil } }
+    }
+
+    func requestDelete(game: Game) {
+        gamePendingDeletion = game
+    }
+
+    func cancelDelete() {
+        gamePendingDeletion = nil
+    }
+
+    func confirmDelete(context: ModelContext) {
+        guard let game = gamePendingDeletion else { return }
+        context.delete(game)
+        gamePendingDeletion = nil
+        do { try context.save() } catch { }
+    }
+
     // keeps the order, just groups by inProgress vs everything else
     static func sections(games: [Game]) -> [GameSection] {
         var inProgress: [Game] = []

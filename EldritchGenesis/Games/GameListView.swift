@@ -3,9 +3,15 @@ import SwiftData
 import SwiftUI
 
 struct GameListView: View {
+    @Environment(\.modelContext) private var modelContext
+
     @Query(sort: \Game.startedAt, order: .reverse) private var games: [Game]
 
+    @State private var model = GameListModel()
+
     var body: some View {
+        @Bindable var model = model
+
         if games.isEmpty {
             ContentUnavailableView {
                 Label(.noGames, systemImage: "tray")
@@ -20,12 +26,31 @@ struct GameListView: View {
                             NavigationLink(value: game.persistentModelID) {
                                 Text(game.startedAt, format: .dateTime.month().day().year())
                             }
+                            .swipeActions(allowsFullSwipe: false) {
+                                Button(.delete) {
+                                    model.requestDelete(game: game)
+                                }
+                                .tint(.red)
+                            }
                         }
                     }
                 }
             }
             .navigationTitle(.tabGames)
             .navigationBarTitleDisplayMode(.inline)
+            .alert(.confirmDelete,
+                   isPresented: $model.isConfirmingDelete,
+                   presenting: model.gamePendingDeletion
+            ) { game in
+                Button(.delete, role: .destructive) {
+                    model.confirmDelete(context: modelContext)
+                }
+                Button(.cancel, role: .cancel) {
+                    model.cancelDelete()
+                }
+            } message: { _ in
+                Text(.deleteWarning)
+            }
         }
     }
 }

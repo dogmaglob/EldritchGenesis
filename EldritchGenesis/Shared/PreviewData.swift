@@ -18,6 +18,11 @@ enum PreviewData {
                 Game(setup: setup, startedAt: .now.addingTimeInterval(-day * Double(offset)))
             )
         }
+        do {
+            try container.mainContext.save()
+        } catch {
+            fatalError("save failed - \(error)")
+        }
         return container
     }
 }
