@@ -2,32 +2,41 @@ import EldritchCore
 import EldritchData
 import Foundation
 import Observation
+import SwiftData
 
 @MainActor
 @Observable
 final class GameDetailModel {
-    struct LineupRow {
+    struct LineupRow: Equatable {
         let seat: Int
         let name: DisplayName
+        let replaced: [DisplayName]
     }
 
     init(game: Game,
-         catalog: Catalog) {
+         catalog: Catalog,
+         ownedStore: OwnedExpansionsStore,
+         rng: RandomNumberGenerator = SystemRandomNumberGenerator()) {
         self.game = game
         self.catalog = catalog
+        self.ownedStore = ownedStore
+        self.rng = rng
     }
 
     let game: Game
     let catalog: Catalog
+    let ownedStore: OwnedExpansionsStore
+    @ObservationIgnored private var rng: RandomNumberGenerator
 
     var ancientOneName: DisplayName {
         catalog.displayName(forAncientOne: game.ancientOneID)
     }
 
     var lineup: [LineupRow] {
-        game.activeAppearances.map { appearance in
-            LineupRow(seat: appearance.seat,
-                      name: catalog.displayName(forInvestigator: appearance.investigatorID))
+        game.seatHistories.map { history in
+            LineupRow(seat: history.seat,
+                      name: catalog.displayName(forInvestigator: history.active.investigatorID),
+                      replaced: history.replaced.map { catalog.displayName(forInvestigator: $0.investigatorID) })
         }
     }
 
@@ -59,5 +68,47 @@ final class GameDetailModel {
         if Outcome(rawValue: raw) != .lost {
             game.lossReasonRaw = nil
         }
+    }
+
+    var isConfirmingReplacement: Bool {
+        get { seatPendingReplacement != nil }
+        set { if !newValue { seatPendingReplacement = nil } }
+    }
+
+    var seatPendingReplacement: Int?
+
+    func replace(seat: Int) {
+        seatPendingReplacement = seat
+    }
+
+    func cancelReplacement() {
+        seatPendingReplacement = nil
+    }
+
+    func confirmReplacement(context: ModelContext) {
+        defer { seatPendingReplacement = nil }
+        guard let seatPendingReplacement else { return }
+
+        let used = Set(game.lineup.map(\.investigatorID))
+        guard let replacement = Randomizer.replacement(excluding: used,
+                                                       catalog: catalog,
+                                                       owned: ownedStore.ownedIDs,
+                                                       using: &rng) else { return }
+        guard let appearance = game.activeAppearances.first(where: { $0.seat == seatPendingReplacement }) else { return }
+        appearance.eliminated = true
+        game.appearances?.append(Appearance(seat: seatPendingReplacement,
+                                            sequence: appearance.sequence + 1,
+                                            investigatorID: replacement))
+        do { try context.save() } catch { }
+    }
+
+    var showReplace: Bool {
+        game.outcome == .inProgress
+    }
+
+    var enableReplace: Bool {
+        !Pools.investigators(excluding: Set(game.lineup.map(\.investigatorID)),
+                             catalog: catalog,
+                             owned: ownedStore.ownedIDs).isEmpty
     }
 }

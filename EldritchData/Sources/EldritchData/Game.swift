@@ -36,11 +36,17 @@ extension EldritchSchemaV1 {
         }
 
         public var activeAppearances: [Appearance] {
-            var latest: [Int: Appearance] = [:]
-            for appearance in lineup {
-                latest[appearance.seat] = appearance
+            seatHistories.map(\.active)
+        }
+
+        public var seatHistories: [SeatHistory] {
+            let lineupBySeat = Dictionary(grouping: lineup, by: \.seat).sorted { $0.key < $1.key }
+            return lineupBySeat.compactMap { seat, appearances in
+                guard let active = appearances.last else { return nil }
+                return SeatHistory(seat: seat,
+                                   active: active,
+                                   replaced: appearances.dropLast().reversed())
             }
-            return latest.keys.sorted().compactMap { latest[$0] }
         }
     }
 }

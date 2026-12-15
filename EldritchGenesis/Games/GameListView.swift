@@ -40,16 +40,15 @@ struct GameListView: View {
             .navigationBarTitleDisplayMode(.inline)
             .alert(.confirmDelete,
                    isPresented: $model.isConfirmingDelete,
-                   presenting: model.gamePendingDeletion
-            ) { game in
+            ) {
                 Button(.delete, role: .destructive) {
                     model.confirmDelete(context: modelContext)
                 }
                 Button(.cancel, role: .cancel) {
                     model.cancelDelete()
                 }
-            } message: { _ in
-                Text(.deleteWarning)
+            } message: {
+                Text(.destructiveWarning)
             }
         }
     }

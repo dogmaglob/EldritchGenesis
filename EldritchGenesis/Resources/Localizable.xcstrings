@@ -78,6 +78,17 @@
         }
       }
     },
+    "confirmReplacement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace this investigator?"
+          }
+        }
+      }
+    },
     "containerUnavailable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -111,7 +122,7 @@
         }
       }
     },
-    "deleteWarning" : {
+    "destructiveWarning" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -349,6 +360,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outcome"
+          }
+        }
+      }
+    },
+    "replace" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace"
+          }
+        }
+      }
+    },
+    "replaced" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replaced %@"
+          }
+        }
+      }
+    },
+    "replaceDisabled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no more investigators in the pool of replacements."
           }
         }
       }
