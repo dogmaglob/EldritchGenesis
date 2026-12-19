@@ -1,26 +1,15 @@
 import EldritchCore
 import EldritchCoreTestSupport
+import EldritchDataTestSupport
 import SwiftData
 import Testing
 @testable import EldritchData
 
 @MainActor
 @Suite struct GamePersistenceTests {
-    private func makeGame() -> Game {
-        let setup = Setup(ancientOneID: AncientOne.cthulhu().id,
-                          investigatorIDs: [
-                            Investigator.dickTracy().id,
-                            Investigator.greenHornet().id,
-                            Investigator.sherlock().id
-                          ])
-        return Game(setup: setup)
-    }
-
     @Test func insertSaveFetch() throws {
-        let container = try EldritchDataStore.makeContainer(inMemory: true)
-        let game = makeGame()
-        container.mainContext.insert(game)
-        try container.mainContext.save()
+        let game = Game.test()
+        let container = try ModelContainer.test(inserting: game)
         let reader = ModelContext(container)
 
         let fetched = try reader.fetch(FetchDescriptor<Game>())
@@ -47,15 +36,12 @@ import Testing
     }
 
     @Test func unknownOutcomeOrLossReason() throws {
-        let container = try EldritchDataStore.makeContainer(inMemory: true)
-        let game = makeGame()
+        let game = Game.test()
         game.outcomeRaw = "moral-victory"
         game.lossReasonRaw = "nuclear-war"
-        container.mainContext.insert(game)
-        try container.mainContext.save()
-        let reader = ModelContext(container)
+        let container = try ModelContainer.test(inserting: game)
 
-        let fetched = try reader.fetch(FetchDescriptor<Game>())
+        let fetched = try container.fetchGamesFromFreshContext()
         let loaded = try #require(fetched.first)
         #expect(loaded.outcome == nil)
         #expect(loaded.outcomeRaw == "moral-victory")

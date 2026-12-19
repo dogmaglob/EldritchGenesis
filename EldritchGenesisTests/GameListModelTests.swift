@@ -1,30 +1,19 @@
 import EldritchCore
 import EldritchCoreTestSupport
 import EldritchData
+import EldritchDataTestSupport
 import SwiftData
 import Testing
 @testable import EldritchGenesis
 
 @MainActor
 @Suite struct GameListModelTests {
-    private func makeGame(outcome: Outcome) -> Game {
-        let setup = Setup(ancientOneID: AncientOne.cthulhu().id,
-                          investigatorIDs: [
-                            Investigator.dickTracy().id,
-                            Investigator.greenHornet().id,
-                            Investigator.sherlock().id
-                          ])
-        let game = Game(setup: setup)
-        game.outcomeRaw = outcome.rawValue
-        return game
-    }
-
     @Test func noSections() {
         #expect(GameListModel.sections(games: []) == [])
     }
 
     @Test func onlyInProgress() throws {
-        let game = makeGame(outcome: .inProgress)
+        let game = Game.test(outcome: .inProgress)
         let sections = GameListModel.sections(games: [game])
         let inProgress = try #require(sections.first)
         #expect(sections.count == 1)
@@ -33,7 +22,7 @@ import Testing
     }
 
     @Test func onlyFinished() throws {
-        let game = makeGame(outcome: .won)
+        let game = Game.test(outcome: .won)
         let sections = GameListModel.sections(games: [game])
         let finished = try #require(sections.first)
         #expect(sections.count == 1)
@@ -42,8 +31,8 @@ import Testing
     }
 
     @Test func inProgressFirst() throws {
-        let inProgressGame = makeGame(outcome: .inProgress)
-        let wonGame = makeGame(outcome: .won)
+        let inProgressGame = Game.test(outcome: .inProgress)
+        let wonGame = Game.test(outcome: .won)
         let sections = GameListModel.sections(games: [wonGame, inProgressGame])
 
         try #require(sections.count == 2)
@@ -60,14 +49,14 @@ import Testing
     }
 
     @Test func preservesOrder() throws {
-        let gameOne = makeGame(outcome: .inProgress)
+        let gameOne = Game.test(outcome: .inProgress)
         gameOne.notes = "Game One"
-        let gameTwo = makeGame(outcome: .inProgress)
+        let gameTwo = Game.test(outcome: .inProgress)
         gameTwo.notes = "Game Two"
-        let won = makeGame(outcome: .won)
-        let lost = makeGame(outcome: .lost)
-        let abandoned = makeGame(outcome: .abandoned)
-        let unknown = makeGame(outcome: .inProgress)
+        let won = Game.test(outcome: .won)
+        let lost = Game.test(outcome: .lost)
+        let abandoned = Game.test(outcome: .abandoned)
+        let unknown = Game.test(outcome: .inProgress)
         unknown.outcomeRaw = "yaba daba do"
         let sections = GameListModel.sections(games: [gameOne, gameTwo, won, lost, abandoned, unknown])
 
@@ -90,10 +79,8 @@ import Testing
 
     @Test func cancelDelete() throws {
         let model = GameListModel()
-        let game = makeGame(outcome: .inProgress)
-        let container = try EldritchDataStore.makeContainer(inMemory: true)
-        container.mainContext.insert(game)
-        try container.mainContext.save()
+        let game = Game.test(outcome: .inProgress)
+        let container = try ModelContainer.test(inserting: game)
 
         model.requestDelete(game: game)
 
@@ -102,17 +89,14 @@ import Testing
         #expect(!model.isConfirmingDelete)
 
         try container.mainContext.save()
-        let reader = ModelContext(container)
-        let fetched = try reader.fetch(FetchDescriptor<Game>())
+        let fetched = try container.fetchGamesFromFreshContext()
         #expect(fetched.count == 1)
     }
 
     @Test func confirmDelete() throws {
         let model = GameListModel()
-        let game = makeGame(outcome: .inProgress)
-        let container = try EldritchDataStore.makeContainer(inMemory: true)
-        container.mainContext.insert(game)
-        try container.mainContext.save()
+        let game = Game.test(outcome: .inProgress)
+        let container = try ModelContainer.test(inserting: game)
 
         model.requestDelete(game: game)
         #expect(model.gamePendingDeletion == game)
@@ -122,8 +106,7 @@ import Testing
         #expect(model.gamePendingDeletion == nil)
         #expect(!model.isConfirmingDelete)
 
-        let reader = ModelContext(container)
-        let fetched = try reader.fetch(FetchDescriptor<Game>())
+        let fetched = try container.fetchGamesFromFreshContext()
         #expect(fetched.count == 0)
     }
 }

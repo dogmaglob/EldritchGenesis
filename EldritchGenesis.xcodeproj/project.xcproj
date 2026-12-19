@@ -127,6 +127,9 @@
         {
           "product-name": "EldritchCoreTestSupport",
           "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "EldritchDataTestSupport",
+          "build-phase": { "build-phase": "frameworks" },
         },
       ],
       "build-settings": {

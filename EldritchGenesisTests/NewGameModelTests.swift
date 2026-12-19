@@ -1,6 +1,7 @@
 import EldritchCore
 import EldritchCoreTestSupport
 import EldritchData
+import EldritchDataTestSupport
 import SwiftData
 import Testing
 @testable import EldritchGenesis
@@ -25,8 +26,7 @@ import Testing
     }
 
     mutating func setupWithFirstExpansionUsed() {
-        ownedStore = OwnedExpansionsStore(expansionIDs: ["core", "first"], store: keyValueStore)
-        ownedStore.set(owned: true, forExpansionID: "first")
+        ownedStore = .test(keyValueStore: keyValueStore)
         model = NewGameModel(catalog: catalog,
                              ownedStore: ownedStore,
                              rng: rng)
@@ -154,8 +154,7 @@ import Testing
     }
 
     @Test mutating func canRerollInvestigators() {
-        ownedStore = OwnedExpansionsStore(expansionIDs: ["core", "first"], store: keyValueStore)
-        ownedStore.set(owned: false, forExpansionID: "first") // need the expansion id in the list so we can set it to true later
+        ownedStore = .test(firstOwned: false, keyValueStore: keyValueStore) // need the expansion id in the list so we can set it to true later
         model = NewGameModel(catalog: catalog,
                              ownedStore: ownedStore,
                              rng: rng)
@@ -258,14 +257,13 @@ import Testing
     }
 
     @Test func startGamePersistsGame() throws {
-        let container = try EldritchDataStore.makeContainer(inMemory: true)
+        let container = try ModelContainer.test()
         model.investigatorCount = 2
         model.generate()
 
         let id = try #require(model.startGame(context: container.mainContext))
 
-        let reader = ModelContext(container)
-        let games = try reader.fetch(FetchDescriptor<Game>())
+        let games = try container.fetchGamesFromFreshContext()
         let game = try #require(games.first)
         #expect(games.count == 1)
         #expect(game.persistentModelID == id)
@@ -275,7 +273,7 @@ import Testing
     }
 
     @Test func startGameWithoutSetupReturnsNil() throws {
-        let container = try EldritchDataStore.makeContainer(inMemory: true)
+        let container = try ModelContainer.test()
 
         #expect(model.startGame(context: container.mainContext) == nil)
         #expect(try container.mainContext.fetchCount(FetchDescriptor<Game>()) == 0)
@@ -284,7 +282,7 @@ import Testing
     @Test func startGameSaveFailureRollsBackAndReturnsNil() throws {
         struct SaveFailure: Error { }
 
-        let container = try EldritchDataStore.makeContainer(inMemory: true)
+        let container = try ModelContainer.test()
         model.investigatorCount = 2
         model.generate()
 

@@ -14,6 +14,10 @@ let package = Package(
             name: "EldritchData",
             targets: ["EldritchData"]
         ),
+        .library(
+            name: "EldritchDataTestSupport",
+            targets: ["EldritchDataTestSupport"]
+        ),
     ],
     dependencies: [
         .package(path: "../EldritchCore"),
@@ -33,12 +37,26 @@ let package = Package(
             ],
             plugins: [.plugin(name: "SwiftLintBuildToolPlugin", package: "SwiftLintPlugins")],
         ),
+        .target(
+            name: "EldritchDataTestSupport",
+            dependencies: [
+                "EldritchData",
+                .product(name: "EldritchCore", package: "EldritchCore"),
+                .product(name: "EldritchCoreTestSupport", package: "EldritchCore"),
+            ],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency"),
+                .treatAllWarnings(as: .error),
+            ],
+            plugins: [.plugin(name: "SwiftLintBuildToolPlugin", package: "SwiftLintPlugins")],
+        ),
         .testTarget(
             name: "EldritchDataTests",
             dependencies: [
                 "EldritchCore",
                 .product(name: "EldritchCoreTestSupport", package: "EldritchCore"),
-                "EldritchData"
+                "EldritchData",
+                "EldritchDataTestSupport"
             ],
             resources: [.copy("Fixtures")],
             swiftSettings: [

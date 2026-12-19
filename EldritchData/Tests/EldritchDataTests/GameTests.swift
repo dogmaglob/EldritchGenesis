@@ -5,17 +5,8 @@ import Testing
 @testable import EldritchData
 
 @Suite struct GameTests {
-    private func makeSetup() -> Setup {
-        Setup(ancientOneID: AncientOne.cthulhu().id,
-              investigatorIDs: [
-                Investigator.dickTracy().id,
-                Investigator.greenHornet().id,
-                Investigator.sherlock().id
-              ])
-    }
-
     @Test func initWithSetup() {
-        let setup = makeSetup()
+        let setup = Setup.test()
         let now = Date.now
         let game = Game(setup: setup, startedAt: now)
 
@@ -45,7 +36,7 @@ import Testing
     }
 
     @Test func activeAppearances() {
-        let setup = makeSetup()
+        let setup = Setup.test()
         let now = Date.now
         let game = Game(setup: setup, startedAt: now)
 
@@ -69,7 +60,7 @@ import Testing
     }
 
     @Test func sequences() {
-        let setup = makeSetup()
+        let setup = Setup.test()
         let now = Date.now
         let game = Game(setup: setup, startedAt: now)
 
@@ -97,7 +88,7 @@ import Testing
     }
 
     @Test func duplicateRows() {
-        let setup = makeSetup()
+        let setup = Setup.test()
         let now = Date.now
         let game = Game(setup: setup, startedAt: now)
 

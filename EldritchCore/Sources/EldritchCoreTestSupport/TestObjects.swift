@@ -61,3 +61,10 @@ extension Catalog {
         ["core"]
     }
 }
+
+extension Setup {
+    public static func test(investigators: [Investigator] = [.dickTracy(), .greenHornet(), .sherlock()]) -> Setup {
+        Setup(ancientOneID: AncientOne.cthulhu().id,
+              investigatorIDs: investigators.map(\.id))
+    }
+}
