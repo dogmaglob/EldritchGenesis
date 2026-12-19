@@ -89,6 +89,8 @@ struct GameDetailContentView: View {
         } message: {
             Text(.destructiveWarning)
         }
+        .alert(Text(.couldNotReplaceInvestigator),
+               isPresented: $model.showReplaceError) { }
     }
 }
 

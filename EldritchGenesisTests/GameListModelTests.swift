@@ -105,9 +105,25 @@ import Testing
         model.confirmDelete(context: container.mainContext)
         #expect(model.gamePendingDeletion == nil)
         #expect(!model.isConfirmingDelete)
+        #expect(!model.showDeleteError)
 
         let fetched = try container.fetchGamesFromFreshContext()
         #expect(fetched.count == 0)
+    }
+
+    @Test func confirmDeleteGameFailureRollsBack() throws {
+        struct DeleteFailure: Error { }
+
+        let model = GameListModel()
+        let game = Game.test(outcome: .inProgress)
+        let container = try ModelContainer.test(inserting: game)
+        model.requestDelete(game: game)
+        model.confirmDelete(context: container.mainContext) { _ in throw DeleteFailure() }
+
+        #expect(model.showDeleteError == true)
+        #expect(!container.mainContext.hasChanges)
+        #expect(!game.isDeleted)
+        #expect(model.gamePendingDeletion == nil)
     }
 }
 

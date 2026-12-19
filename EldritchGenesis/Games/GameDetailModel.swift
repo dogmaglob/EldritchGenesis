@@ -85,7 +85,10 @@ final class GameDetailModel {
         seatPendingReplacement = nil
     }
 
-    func confirmReplacement(context: ModelContext) {
+    var showReplaceError = false
+
+    func confirmReplacement(context: ModelContext,
+                            save: (ModelContext) throws -> Void = { try $0.save() }) {
         defer { seatPendingReplacement = nil }
         guard let seatPendingReplacement else { return }
 
@@ -99,7 +102,12 @@ final class GameDetailModel {
         game.appearances?.append(Appearance(seat: seatPendingReplacement,
                                             sequence: appearance.sequence + 1,
                                             investigatorID: replacement))
-        do { try context.save() } catch { }
+        do {
+            try save(context)
+        } catch {
+            context.rollback()
+            showReplaceError = true
+        }
     }
 
     var showReplace: Bool {

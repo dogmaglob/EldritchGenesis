@@ -109,6 +109,7 @@ import Testing
 
         #expect(!model.isConfirmingReplacement)
         #expect(model.seatPendingReplacement == nil)
+        #expect(!model.showReplaceError)
 
         // fetch the game from a fresh model context and check appearance persisted
         let persistedGame = try #require(container.fetchGamesFromFreshContext().first)
@@ -209,5 +210,26 @@ import Testing
         let rng = CounterRNG(seed: 0)
         let model = makeModel(for: game, rng: rng)
         #expect(model.enableReplace)
+    }
+
+    @Test func replaceInvestigatorFailureRollsBack() throws {
+        struct ReplaceFailure: Error { }
+
+        let game = Game.test(investigators: [.dickTracy()])
+        let rng = CounterRNG(seed: 0)
+        let model = makeModel(for: game, rng: rng)
+        let container = try ModelContainer.test(inserting: game)
+        let oldLineup = model.lineup
+
+        model.replace(seat: 0)
+        model.confirmReplacement(context: container.mainContext) { _ in throw ReplaceFailure() }
+
+        #expect(model.showReplaceError == true)
+        #expect(!model.isConfirmingReplacement)
+        #expect(model.seatPendingReplacement == nil)
+        #expect(model.lineup == oldLineup)
+        #expect(game.appearances?.count == 1)
+        let first = try #require(game.appearances?.first)
+        #expect(!first.eliminated)
     }
 }

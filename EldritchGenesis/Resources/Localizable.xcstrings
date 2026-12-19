@@ -100,6 +100,28 @@
         }
       }
     },
+    "couldNotDeleteGame" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could Not Delete Game"
+          }
+        }
+      }
+    },
+    "couldNotReplaceInvestigator" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could Not Replace Investigator"
+          }
+        }
+      }
+    },
     "couldNotStartGame" : {
       "extractionState" : "manual",
       "localizations" : {

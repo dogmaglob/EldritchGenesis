@@ -50,6 +50,8 @@ struct GameListView: View {
             } message: {
                 Text(.destructiveWarning)
             }
+            .alert(Text(.couldNotDeleteGame),
+                   isPresented: $model.showDeleteError) { }
         }
     }
 }

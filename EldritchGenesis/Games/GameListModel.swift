@@ -22,11 +22,19 @@ final class GameListModel {
         gamePendingDeletion = nil
     }
 
-    func confirmDelete(context: ModelContext) {
+    var showDeleteError = false
+
+    func confirmDelete(context: ModelContext,
+                       save: (ModelContext) throws -> Void = { try $0.save() }) {
         guard let game = gamePendingDeletion else { return }
         context.delete(game)
         gamePendingDeletion = nil
-        do { try context.save() } catch { }
+        do {
+            try save(context)
+        } catch {
+            context.rollback()
+            showDeleteError = true
+        }
     }
 
     // keeps the order, just groups by inProgress vs everything else
