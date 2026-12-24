@@ -72,6 +72,7 @@ final class NewGameModel {
         self.setup = setup
         setupError = nil
         investigatorCount = setup.investigatorIDs.count
+        revealAll()
     }
 
     func generate() {
@@ -82,6 +83,8 @@ final class NewGameModel {
                                             owned: ownedStore.ownedIDs,
                                             using: &rng)
             setupError = nil
+            revealID = UUID()
+            revealedCount = 0
         } catch {
             setup = nil
             setupError = error
@@ -137,5 +140,42 @@ final class NewGameModel {
             showStartError = true
             return nil
         }
+    }
+
+    //MARK: Reveal Animation
+
+    private(set) var revealID = UUID()
+    private(set) var revealedCount = 0
+
+    var revealTotal: Int {
+        (setup?.investigatorIDs.count ?? 0) + 1
+    }
+
+    var isRevealComplete: Bool {
+        revealedCount >= revealTotal
+    }
+
+    func isInvestigatorRevealed(at index: Int) -> Bool {
+        index + 1 < revealedCount
+    }
+
+    var isAncientOneRevealed: Bool {
+        revealedCount > 0
+    }
+
+    func revealNext() {
+        if revealedCount < revealTotal {
+            revealedCount += 1
+        }
+    }
+
+    func revealAll() {
+        revealedCount = revealTotal
+    }
+
+    var revealAnnouncement: LocalizedStringResource? {
+        guard let ancientOneName else { return nil }
+        let investigators = investigatorNames.map(\.text).formatted(.list(type: .and))
+        return .revealAnnouncement(ancientOne: ancientOneName.text, investigators: investigators)
     }
 }

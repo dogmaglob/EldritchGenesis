@@ -21,10 +21,11 @@ struct GameListView: View {
         } else {
             List {
                 ForEach(GameListModel.sections(games: games)) { section in
-                    Section(section.name) {
+                    Section {
                         ForEach(section.games) { game in
                             NavigationLink(value: game.persistentModelID) {
                                 Text(game.startedAt, format: .dateTime.month().day().year())
+                                    .font(AppFont.listRow)
                             }
                             .swipeActions(allowsFullSwipe: false) {
                                 Button(.delete) {
@@ -33,6 +34,9 @@ struct GameListView: View {
                                 .tint(.red)
                             }
                         }
+                    } header: {
+                        Text(section.name)
+                            .font(AppFont.listHeader)
                     }
                 }
             }

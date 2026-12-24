@@ -17,13 +17,13 @@ struct RootTabView: View {
     var body: some View {
         @Bindable var router = router
         TabView(selection: $router.selectedTab) {
-            Tab(.tabNewGame, systemImage: "plus.app", value: .newGame) {
+            Tab(.tabNewGame, systemImage: "dice", value: .newGame) {
                 NewGameView(catalog: catalog, ownedStore: ownedStore)
             }
-            Tab(.tabGames, systemImage: "dice", value: .games) {
+            Tab(.tabGames, systemImage: "book.closed", value: .games) {
                 GamesView(catalog: catalog, ownedStore: ownedStore)
             }
-            Tab(.tabSettings, systemImage: "gear", value: .settings) {
+            Tab(.tabSettings, systemImage: "gearshape", value: .settings) {
                 SettingsView(catalog: catalog, ownedStore: ownedStore)
             }
         }

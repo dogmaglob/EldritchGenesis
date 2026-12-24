@@ -293,4 +293,79 @@ import Testing
         #expect(model.setup != nil)  // the setup is kept for another attempt
         #expect(try container.mainContext.fetchCount(FetchDescriptor<Game>()) == 0)
     }
+
+    // MARK: - Reveal Animation
+
+    @Test func generateStartsWithEverythingHidden() {
+        model.investigatorCount = 2
+        model.generate()
+
+        #expect(model.revealTotal == 3)
+        #expect(model.revealedCount == 0)
+        #expect(!model.isAncientOneRevealed)
+        #expect(!model.isInvestigatorRevealed(at: 0))
+        #expect(!model.isRevealComplete)
+    }
+
+    @Test func revealNextShowsAncientOneThenInvestigators() {
+        model.investigatorCount = 2
+        model.generate()
+
+        model.revealNext()
+        #expect(model.isAncientOneRevealed)
+        #expect(!model.isInvestigatorRevealed(at: 0))
+
+        model.revealNext()
+        #expect(model.isInvestigatorRevealed(at: 0))
+        #expect(!model.isInvestigatorRevealed(at: 1))
+        #expect(!model.isRevealComplete)
+
+        model.revealNext()
+        #expect(model.isInvestigatorRevealed(at: 1))
+        #expect(model.isRevealComplete)
+    }
+
+    @Test func revealNextStopsAtTotal() {
+        model.investigatorCount = 2
+        model.generate()
+
+        for _ in 0..<10 {
+            model.revealNext()
+        }
+
+        #expect(model.revealedCount == model.revealTotal)
+    }
+
+    @Test func adoptRevealsEverything() {
+        let setup = Setup(ancientOneID: "cthulhu", investigatorIDs: ["dick-tracy", "green-hornet"])
+        model.adopt(setup: setup)
+
+        #expect(model.isRevealComplete)
+        #expect(model.isAncientOneRevealed)
+        #expect(model.isInvestigatorRevealed(at: 1))
+    }
+
+    @Test func generateRestartsReveal() {
+        model.investigatorCount = 2
+        model.generate()
+        model.revealAll()
+        let previousID = model.revealID
+
+        model.generate()
+
+        #expect(model.revealID != previousID)
+        #expect(model.revealedCount == 0)
+    }
+
+    @Test func rerollKeepsReveal() {
+        model.investigatorCount = 2
+        model.generate()
+        model.revealAll()
+        let previousID = model.revealID
+
+        model.rerollAncientOne()
+
+        #expect(model.revealID == previousID)
+        #expect(model.isRevealComplete)
+    }
 }

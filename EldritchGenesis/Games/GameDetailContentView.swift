@@ -26,14 +26,19 @@ struct GameDetailContentView: View {
         )
 
         List {
-            Section(.ancientOne) {
+            Section {
                 DisplayNameText(displayName: model.ancientOneName)
+                    .font(AppFont.ancientOneDetail)
+            } header: {
+                Text(.ancientOne)
+                    .font(AppFont.listHeader)
             }
             Section {
                 ForEach(model.lineup, id: \.seat) { row in
                     VStack(alignment: .leading) {
                         HStack {
                             DisplayNameText(displayName: row.name)
+                                .font(AppFont.investigatorDetail)
                             if model.showReplace {
                                 Spacer()
                                 Button(.replace) {
@@ -44,19 +49,20 @@ struct GameDetailContentView: View {
                         }
                         if !row.replaced.isEmpty {
                             Text(.replaced(row.replaced.map(\.text).formatted(.list(type: .and))))
-                                .font(.caption)
+                                .font(AppFont.replacedDetail)
                                 .foregroundStyle(.secondary)
                         }
                     }
                 }
             } header: {
                 Text(.lineup)
+                    .font(AppFont.listHeader)
             } footer: {
                 if !model.enableReplace {
                     Text(.replaceDisabled)
                 }
             }
-            Section(.outcome) {
+            Section {
                 Picker(.outcome, selection: outcomeSelection) {
                     ForEach(model.outcomeOptions, id: \.raw) { outcome in
                         Text(outcome.label).tag(outcome.raw)
@@ -70,9 +76,16 @@ struct GameDetailContentView: View {
                         }
                     }
                 }
+            } header: {
+                Text(.outcome)
+                    .font(AppFont.listHeader)
             }
-            Section(.notes) {
+            Section {
                 TextField(.notes, text: $game.notes, axis: .vertical)
+                    .font(AppFont.listRow)
+            } header: {
+                Text(.notes)
+                    .font(AppFont.listHeader)
             }
         }
         .navigationTitle(game.startedAt.formatted(date: .abbreviated, time: .omitted))

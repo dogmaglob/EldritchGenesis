@@ -36,6 +36,9 @@ struct NewGameView: View {
                             }
                         }
                         .buttonStyle(.borderedProminent)
+                        .padding()
+                        .font(AppFont.button)
+                        .controlSize(.large)
                     }
             } else {
                 VStack {
