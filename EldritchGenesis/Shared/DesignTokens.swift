@@ -24,8 +24,4 @@ enum AppMotion {
     }
 }
 
-enum AppRadius {
-    static let card: CGFloat = 16
-}
-
 // swiftlint:enable one_declaration_per_file
