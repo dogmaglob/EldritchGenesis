@@ -19,6 +19,7 @@ struct GamesView: View {
     }
 }
 
+#if DEBUG
 #Preview("Three Games") {
     let catalog = try! Catalog.bundled()
     GamesView(catalog: catalog,
@@ -36,3 +37,4 @@ struct GamesView: View {
         .environment(Router())
         .modelContainer(PreviewData.container(gameCount: 0))
 }
+#endif

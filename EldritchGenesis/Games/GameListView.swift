@@ -60,6 +60,7 @@ struct GameListView: View {
     }
 }
 
+#if DEBUG
 #Preview("Three Games") {
     NavigationStack {
         GameListView()
@@ -73,3 +74,4 @@ struct GameListView: View {
     }
     .modelContainer(PreviewData.container(gameCount: 0))
 }
+#endif

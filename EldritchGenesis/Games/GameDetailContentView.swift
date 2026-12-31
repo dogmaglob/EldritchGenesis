@@ -107,6 +107,7 @@ struct GameDetailContentView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     let container = PreviewData.container()
     let games = (try? container.mainContext.fetch(FetchDescriptor<Game>())) ?? []
@@ -118,3 +119,4 @@ struct GameDetailContentView: View {
                                                            store: UserDefaults.standard))
     .modelContainer(container)
 }
+#endif
