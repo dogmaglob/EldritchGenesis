@@ -20,6 +20,13 @@ struct SettingsView: View {
                         }
                     }
                 }
+                if let url = URL(string: "https://dogmaglob.github.io/EldritchGenesis/privacy") {
+                    Section {
+                        Link(destination: url) {
+                            Text(.privacyPolicy)
+                        }
+                    }
+                }
                 Section(header: Text(.version(settingsModel.appVersion.version, settingsModel.appVersion.build))) { }
                 Section(header: Text(.disclaimer)) { }
             }
